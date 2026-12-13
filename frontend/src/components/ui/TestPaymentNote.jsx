@@ -3,7 +3,7 @@ import axios from 'axios'
 import { Check, Copy, FlaskConical } from 'lucide-react'
 import './testPaymentNote.scss'
 
-const TEST_CARD = '4111 1111 1111 1111'
+const TEST_CARD = '4100 2800 0000 1007'
 
 /**
  * Shows demo-payment instructions, but only while the backend is running on

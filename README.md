@@ -18,7 +18,7 @@ A full-stack (MERN) food-ordering app: browse a menu, build a cart, pay with Raz
 
 | Method | Details |
 |---|---|
-| **Card** | `4111 1111 1111 1111`, any future expiry, any 3-digit CVV |
+| **Card** | `4100 2800 0000 1007`, any future expiry, any 3-digit CVV |
 | **OTP / 3-D Secure** | Enter any value, then choose **Success** |
 | **UPI** | `success@razorpay` (use `failure@razorpay` to see a failed payment) |
 | **Netbanking** | Pick any bank, then choose **Success** |
