@@ -7,6 +7,7 @@ import { assets } from '../../assets/frontend_assets/assets'
 import { BRAND, DELIVERY_FEE } from '../../config/brand'
 import CheckoutSteps from '../../components/ui/CheckoutSteps'
 import PriceBreakdown from '../../components/ui/PriceBreakdown'
+import TestPaymentNote from '../../components/ui/TestPaymentNote'
 import useDocumentTitle from '../../hooks/useDocumentTitle'
 import useToast from '../../hooks/useToast'
 import { formatPrice } from '../../utils/format'
@@ -254,6 +255,8 @@ const PlaceOrder = () => {
             </ul>
 
             <PriceBreakdown subtotal={cartTotal} />
+
+            <TestPaymentNote apiUrl={url} />
 
             <button type="submit" className="btn btn--primary btn--lg btn--block" disabled={submitting}>
               {submitting ? <span className="spinner" aria-hidden="true" /> : <Lock size={18} />}

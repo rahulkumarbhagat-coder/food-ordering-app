@@ -1,0 +1,68 @@
+.test-note {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed #e0b24a;
+  border-radius: var(--radius-sm);
+  background: var(--sun-soft);
+  font-size: var(--fs-sm);
+  color: #5a3a00;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+
+  &__text {
+    font-size: var(--fs-xs);
+  }
+
+  &__list {
+    display: grid;
+    gap: 0.35rem;
+
+    > div {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    dt {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      opacity: 0.8;
+    }
+
+    dd {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      min-width: 0;
+      font-size: var(--fs-xs);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2rem;
+    padding: 0.15rem 0.65rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.75);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+}
