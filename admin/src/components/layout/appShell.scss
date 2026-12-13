@@ -1,0 +1,34 @@
+@use '../../styles/media-queries' as *;
+
+// `overflow-x: clip` (not hidden) keeps sticky children working while making
+// sure nothing can ever push the page sideways.
+.shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+
+  @include large-tablet-and-above {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  &__main {
+    flex: 1;
+    // Keep content clear of the fixed tab bar on phones and tablets.
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom));
+
+    @include large-tablet-and-above {
+      padding-bottom: 0;
+    }
+  }
+}

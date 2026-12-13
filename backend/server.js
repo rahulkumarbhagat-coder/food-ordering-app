@@ -44,6 +44,3 @@ app.get('/', (req,res)=>{
 app.listen(port, ()=>{
     console.log(`Server running on http://localhost:${port}` );
 })
-
-
-//mongodb+srv://rahulbhagat:Royalkingrahul7982.@cluster0.3ckfr.mongodb.net/?

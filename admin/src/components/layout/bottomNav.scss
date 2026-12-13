@@ -1,0 +1,76 @@
+@use '../../styles/media-queries' as *;
+
+.bottom-nav {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  padding: 0.5rem var(--gutter) calc(0.5rem + env(safe-area-inset-bottom));
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-top: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: 0 -10px 30px -18px rgb(74 40 20 / 0.28);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  &__link {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 0.2rem;
+    min-height: 3.25rem;
+    padding: 0.35rem 0.25rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--ink-mute);
+    transition: color 0.2s;
+
+    > svg,
+    > span:not(.bottom-nav__active) {
+      position: relative;
+      z-index: 1;
+    }
+
+    &.active {
+      color: var(--brand-700);
+    }
+  }
+
+  &__active {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-sm);
+    background: var(--brand-soft);
+  }
+
+  // Landscape phones: slim the bar so content keeps its height.
+  @include short-viewport {
+    padding-block: 0.25rem calc(0.25rem + env(safe-area-inset-bottom));
+
+    &__link {
+      grid-auto-flow: column;
+      gap: 0.5rem;
+      min-height: 2.75rem;
+    }
+  }
+
+  @include large-tablet-and-above {
+    display: none;
+  }
+}

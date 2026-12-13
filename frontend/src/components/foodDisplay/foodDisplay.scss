@@ -1,0 +1,157 @@
+@use '../../styles/media-queries' as *;
+
+.menu {
+  padding-block: clamp(1rem, 0.5rem + 2vw, 2rem) var(--section-space);
+
+  &__head {
+    display: grid;
+    gap: 1.25rem;
+
+    @include large-tablet-and-above {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem;
+    }
+  }
+
+  &__tools {
+    display: grid;
+    gap: 0.75rem;
+
+    @include media-custom-min(34rem) {
+      grid-template-columns: minmax(0, 1fr) 13rem;
+    }
+
+    @include large-tablet-and-above {
+      grid-template-columns: 19rem 13rem;
+    }
+  }
+
+  &__search {
+    position: relative;
+
+    .input {
+      padding-inline: 2.9rem 2.6rem;
+      border-radius: 999px;
+
+      &::-webkit-search-cancel-button {
+        -webkit-appearance: none;
+      }
+    }
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 1.05rem;
+    translate: 0 -50%;
+    color: var(--ink-mute);
+    pointer-events: none;
+  }
+
+  &__search-clear {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    color: var(--ink-mute);
+
+    @include hover-capable {
+      &:hover {
+        background: var(--bg-tint);
+        color: var(--ink);
+      }
+    }
+  }
+
+  &__sort .input {
+    border-radius: 999px;
+    padding-left: 1.15rem;
+    font-weight: 600;
+  }
+
+  /* ---------- Result meta ---------- */
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.75rem;
+    min-height: 2.25rem;
+    margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+    font-size: var(--fs-sm);
+  }
+
+  &__count {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  &__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    font-weight: 700;
+    color: var(--brand-700);
+
+    @include hover-capable {
+      &:hover {
+        background: #ffd9cb;
+      }
+    }
+  }
+
+  &__clear {
+    font-weight: 700;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    @include hover-capable {
+      &:hover {
+        color: var(--brand-700);
+      }
+    }
+  }
+
+  /* ---------- Grid ---------- */
+  &__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.25rem;
+
+    // Phones: one compact horizontal card per row. From 38rem the card turns
+    // vertical and the grid auto-fits 2, 3 or 4 columns to the container.
+    @include media-custom-min(38rem) {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+      gap: 2.25rem 1.5rem;
+      margin-top: 1.75rem;
+    }
+  }
+
+  &__hint {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--sun-soft);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #6b4200;
+    opacity: 0;
+    transition: opacity 0.5s;
+
+    &.is-visible {
+      opacity: 1;
+    }
+  }
+}

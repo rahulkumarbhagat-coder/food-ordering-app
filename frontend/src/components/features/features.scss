@@ -1,0 +1,75 @@
+@use '../../styles/media-queries' as *;
+
+.features {
+  padding-top: 0;
+
+  &__grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+
+    @include small-tablet-and-above {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  &__card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+
+    h3 {
+      margin-top: 0.4rem;
+      font-size: var(--fs-xl);
+    }
+
+    p {
+      color: var(--ink-soft);
+      font-size: var(--fs-base);
+    }
+
+    // Big outlined step number in the corner.
+    @include hover-capable {
+      transition:
+        transform 0.45s var(--ease-out),
+        box-shadow 0.45s;
+
+      &:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-md);
+      }
+    }
+  }
+
+  &__num {
+    position: absolute;
+    top: 0.6rem;
+    right: 1.1rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 3rem + 2vw, 5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--line-strong);
+    pointer-events: none;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1.1rem;
+    background: var(--brand-soft);
+    color: var(--brand-700);
+  }
+}

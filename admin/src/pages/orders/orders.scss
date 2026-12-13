@@ -1,0 +1,349 @@
+@use '../../styles/media-queries' as *;
+
+.orders {
+  &__updated {
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--ink-mute);
+  }
+
+  &__hint {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  &__filters {
+    margin-bottom: 1rem;
+  }
+
+  // auto-fill: 1 column on phones, 2 around 1280, 3 on wide screens. No
+  // breakpoint juggling, the cards just take what room there is.
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+  }
+
+  &__skel {
+    min-height: 15rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.is-spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Stats strip --------------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+
+  @include small-tablet-and-above {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  &__skel {
+    min-height: 5rem;
+    border-radius: var(--radius-lg);
+  }
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: 0.9rem;
+
+  @include small-tablet-and-above {
+    padding: 1.1rem 1.25rem;
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.85rem;
+  }
+
+  &--brand &__icon {
+    background: var(--brand-soft);
+    color: var(--brand-700);
+  }
+
+  &--sun &__icon {
+    background: var(--sun-soft);
+    color: var(--sun-ink);
+  }
+
+  &--leaf &__icon {
+    background: var(--leaf-soft);
+    color: var(--leaf-ink);
+  }
+
+  &--sky &__icon {
+    background: var(--sky-soft);
+    color: var(--sky-ink);
+  }
+
+  > div {
+    min-width: 0;
+  }
+
+  &__label {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  &__value {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Order card ---------------------------------------------------------------- */
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1rem, 0.8rem + 0.8vw, 1.35rem);
+
+  &--unpaid {
+    border-style: dashed;
+    border-color: var(--line-strong);
+    background: #fffdf9;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  &__id {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  &__ref {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  &__time {
+    flex: none;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--ink-mute);
+  }
+
+  &__items {
+    display: grid;
+    gap: 0.4rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+
+    li {
+      display: flex;
+      gap: 0.6rem;
+      min-width: 0;
+      font-size: var(--fs-sm);
+    }
+  }
+
+  &__qty {
+    flex: none;
+    min-width: 1.9rem;
+    font-weight: 800;
+    color: var(--brand-700);
+  }
+
+  &__item-name {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__customer {
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+
+    p {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    svg {
+      flex: none;
+      margin-top: 0.2rem;
+      color: var(--ink-mute);
+    }
+  }
+
+  &__name {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  &__phone {
+    // 44px tap area for the "tap to call" link without bloating the layout
+    padding-block: 0.25rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    color: var(--ink);
+  }
+
+  &__address {
+    display: grid;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__note {
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--radius-sm);
+    background: var(--sun-soft);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--sun-ink);
+  }
+
+  &__foot {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: auto; // rows of cards line up their status controls
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  &__total {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    span {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--ink-mute);
+    }
+
+    strong {
+      font-family: var(--font-display);
+      font-size: var(--fs-xl);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+  }
+}
+
+/* Segmented status control: real radios, so arrow keys just work -------------- */
+.seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg-tint);
+
+  &__option {
+    position: relative;
+    display: block;
+    min-width: 0;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    span {
+      display: grid;
+      place-items: center;
+      min-height: 2.75rem; // 44px touch target
+      padding: 0.3rem 0.35rem;
+      border-radius: 999px;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+      color: var(--ink-soft);
+      transition:
+        background-color 0.25s,
+        color 0.25s,
+        box-shadow 0.25s;
+    }
+
+    @include hover-capable {
+      input:not(:checked):not(:disabled) + span:hover {
+        background: rgb(255 255 255 / 0.7);
+        color: var(--ink);
+      }
+    }
+
+    input:focus-visible + span {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    input:checked + span {
+      box-shadow: var(--shadow-sm);
+    }
+
+    &--sun input:checked + span {
+      background: var(--sun);
+      color: #3d2600;
+    }
+
+    &--sky input:checked + span {
+      background: var(--sky-ink);
+      color: #fff;
+    }
+
+    &--leaf input:checked + span {
+      background: var(--leaf);
+      color: #fff;
+    }
+  }
+}

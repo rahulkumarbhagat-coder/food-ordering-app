@@ -1,0 +1,34 @@
+.verify {
+  display: grid;
+  place-items: center;
+  min-height: 62vh;
+  min-height: 62dvh;
+  padding: 1.5rem var(--gutter);
+
+  &__card {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    max-width: 28rem;
+    padding: clamp(2rem, 1.5rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 3vw, 3rem);
+    text-align: center;
+
+    h1 {
+      font-size: var(--fs-2xl);
+    }
+
+    p {
+      color: var(--ink-soft);
+    }
+  }
+
+  &__spinner {
+    width: 4.25rem;
+    height: 4.25rem;
+    margin-bottom: 0.5rem;
+    border: 5px solid var(--line);
+    border-top-color: var(--brand);
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+  }
+}

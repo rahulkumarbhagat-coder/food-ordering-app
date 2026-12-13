@@ -1,0 +1,43 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  max-width: 32rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 1.2rem + 4vw, 4rem) 1rem;
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: 0.4rem;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand-700);
+    box-shadow: 0 0 0 0.6rem rgb(229 68 30 / 0.07);
+  }
+
+  &--sun &__icon {
+    background: var(--sun-soft);
+    color: #7a4b00;
+    box-shadow: 0 0 0 0.6rem rgb(255 178 31 / 0.12);
+  }
+
+  &__title {
+    font-size: var(--fs-2xl);
+  }
+
+  &__text {
+    color: var(--ink-soft);
+  }
+
+  &__action {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+}

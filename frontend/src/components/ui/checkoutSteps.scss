@@ -1,0 +1,71 @@
+@use '../../styles/media-queries' as *;
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-mute);
+
+    // Connector between steps.
+    &:not(:last-child)::after {
+      content: '';
+      width: clamp(1.25rem, 0.5rem + 4vw, 3.5rem);
+      height: 2px;
+      margin-left: 0.5rem;
+      border-radius: 2px;
+      background: var(--line-strong);
+    }
+
+    &--done::after {
+      background: var(--leaf) !important;
+    }
+  }
+
+  // On the narrowest phones only the active step keeps its label.
+  &__item:not(&__item--current) &__label {
+    display: none;
+
+    @include mobile-large-and-above {
+      display: inline;
+    }
+  }
+
+  &__dot {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  &__item--current {
+    color: var(--ink);
+
+    .steps__dot {
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+  }
+
+  &__item--done {
+    color: var(--leaf-ink);
+
+    .steps__dot {
+      border-color: var(--leaf);
+      background: var(--leaf);
+      color: #fff;
+    }
+  }
+}

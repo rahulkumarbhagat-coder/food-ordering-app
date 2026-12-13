@@ -1,0 +1,186 @@
+@use '../../styles/media-queries' as *;
+
+.toolbar {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+
+  // Search on the left, category chips filling the rest, once there's room.
+  @include desktop-and-above {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  &__search {
+    position: relative;
+    display: block;
+
+    > svg {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      transform: translateY(-50%);
+      color: var(--ink-mute);
+      pointer-events: none;
+    }
+
+    .input {
+      padding-inline: 2.75rem 2.75rem;
+      border-radius: 999px;
+
+      // Native clear icon would double up with ours.
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+  }
+
+  &__clear {
+    position: absolute;
+    top: 50%;
+    right: 0.2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: translateY(-50%);
+  }
+}
+
+.list {
+  &__hint {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+
+  &__result {
+    margin-bottom: 0.75rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-mute);
+  }
+}
+
+.is-spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+/* One list, two layouts: stacked rows on phones, a table-like grid from 768 */
+.dishes {
+  overflow: hidden;
+}
+
+.dish {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    'thumb info del'
+    'thumb meta del';
+  align-items: center;
+  gap: 0.15rem 0.9rem;
+  padding: 0.85rem var(--gutter);
+  background: var(--surface);
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+
+  .thumb {
+    grid-area: thumb;
+  }
+
+  &__info {
+    grid-area: info;
+    min-width: 0;
+  }
+
+  &__name {
+    overflow: hidden;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    font-weight: 700;
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Description only gets space on wider screens.
+  &__desc {
+    display: none;
+    overflow: hidden;
+    font-size: var(--fs-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--ink-mute);
+  }
+
+  &__cat {
+    grid-area: meta;
+    justify-self: start;
+  }
+
+  &__price {
+    grid-area: meta;
+    justify-self: end;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--brand-700);
+  }
+
+  &__delete {
+    grid-area: del;
+  }
+
+  @include small-tablet-and-above {
+    grid-template-columns: auto minmax(0, 1fr) 8rem 5.5rem 2.75rem;
+    grid-template-areas: 'thumb info cat price del';
+    gap: 1rem 1.25rem;
+
+    &__cat {
+      grid-area: cat;
+    }
+
+    &__price {
+      grid-area: price;
+    }
+
+    &__desc {
+      display: block;
+    }
+  }
+
+  &--skeleton {
+    grid-template-areas: 'thumb lines';
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  &__skel-thumb {
+    grid-area: thumb;
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  &__skel-lines {
+    grid-area: lines;
+    display: grid;
+    gap: 0.6rem;
+
+    > div {
+      height: 0.9rem;
+
+      &:first-child {
+        width: min(14rem, 70%);
+      }
+
+      &:last-child {
+        width: min(8rem, 40%);
+      }
+    }
+  }
+}

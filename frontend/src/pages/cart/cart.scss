@@ -1,0 +1,158 @@
+@use '../../styles/media-queries' as *;
+
+.cart {
+  &__layout {
+    display: grid;
+    gap: 1.5rem;
+
+    @include large-tablet-and-above {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      align-items: start;
+      gap: 2.5rem;
+    }
+
+    @include desktop-and-above {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+    }
+  }
+
+  &__main {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  &__items {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-self: start;
+    min-height: 2.75rem;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--ink-soft);
+
+    @include hover-capable {
+      &:hover {
+        color: var(--brand-700);
+      }
+    }
+  }
+
+  /* ---------- Summary ---------- */
+  &__summary {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+
+    h2 {
+      font-size: var(--fs-xl);
+    }
+
+    @include large-tablet-and-above {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+
+  &__promo-row {
+    display: flex;
+    gap: 0.5rem;
+
+    .input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .btn {
+      flex: none;
+    }
+  }
+}
+
+/* ---------- Line item ---------- */
+// Phone: [image][name / price][total] with the stepper on its own row beneath.
+.cart-row {
+  display: grid;
+  grid-template-columns: 4.75rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'img info total'
+    'img qty qty';
+  align-items: center;
+  gap: 0.35rem 1rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+
+  &__img {
+    grid-area: img;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: calc(var(--radius) - 0.4rem);
+    object-fit: cover;
+    background: var(--bg-tint);
+  }
+
+  &__info {
+    grid-area: info;
+    min-width: 0;
+
+    h3 {
+      font-size: var(--fs-base);
+      line-height: 1.25;
+    }
+
+    p {
+      margin-top: 0.15rem;
+      font-size: var(--fs-sm);
+      color: var(--ink-mute);
+    }
+  }
+
+  &__qty {
+    grid-area: qty;
+    justify-self: start;
+  }
+
+  &__total {
+    grid-area: total;
+    align-self: start;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Tablet and up: one tidy row.
+  @include small-tablet-and-above {
+    grid-template-columns: 6rem minmax(0, 1fr) auto 6.5rem;
+    grid-template-areas: 'img info qty total';
+    gap: 1.25rem;
+    padding: 1rem 1.25rem 1rem 1rem;
+
+    &__total {
+      align-self: center;
+      text-align: right;
+      font-size: var(--fs-xl);
+    }
+  }
+
+  &--skeleton {
+    grid-template-areas: 'img info';
+    grid-template-columns: 4.75rem 1fr;
+    min-height: 5.75rem;
+
+    .cart-row__sk {
+      grid-area: info;
+      height: 1.25rem;
+      border-radius: 999px;
+      background: var(--bg-tint);
+    }
+  }
+}

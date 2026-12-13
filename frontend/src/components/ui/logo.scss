@@ -1,0 +1,23 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+
+  &__mark {
+    flex: none;
+  }
+
+  &__dot {
+    color: var(--brand);
+  }
+
+  &--light {
+    color: #fff;
+  }
+}

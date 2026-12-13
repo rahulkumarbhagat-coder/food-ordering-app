@@ -1,0 +1,344 @@
+@use '../../styles/media-queries' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+
+  // The blurred glass lives on a pseudo-element, NOT on the header itself:
+  // `backdrop-filter` on an ancestor would turn it into the containing block
+  // for the fixed mobile menu and shrink the overlay to header height.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-bottom: 1px solid transparent;
+    background: rgb(255 250 244 / 0);
+    backdrop-filter: blur(0);
+    transition:
+      background-color 0.35s,
+      border-color 0.35s,
+      backdrop-filter 0.35s;
+    pointer-events: none;
+  }
+
+  &--solid::before {
+    background: rgb(255 250 244 / 0.86);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(16px) saturate(1.5);
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+
+    @include large-tablet-and-above {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+  }
+
+  /* ---------- Desktop nav pill ---------- */
+  &__nav {
+    display: none;
+
+    ul {
+      display: flex;
+      gap: 0.15rem;
+      padding: 0.3rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--bg-tint);
+    }
+
+    @include large-tablet-and-above {
+      display: block;
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: block;
+    padding: 0.5rem 1.05rem;
+    border-radius: 999px;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--ink-soft);
+    transition: color 0.25s;
+
+    @include hover-capable {
+      &:hover {
+        color: var(--ink);
+      }
+    }
+
+    &[aria-current='true'] {
+      color: var(--ink);
+    }
+  }
+
+  &__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &__label {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Right-hand actions ---------- */
+  &__actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.15rem;
+
+    @include large-tablet-and-above {
+      gap: 0.35rem;
+    }
+  }
+
+  &__cart {
+    position: relative;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.15rem;
+    right: 0.1rem;
+    display: grid;
+    place-items: center;
+    min-width: 1.2rem;
+    height: 1.2rem;
+    padding-inline: 0.28rem;
+    border: 2px solid var(--bg);
+    border-radius: 999px;
+    background: var(--brand-700);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    animation: badge-pop 0.45s var(--ease-out);
+  }
+
+  &__auth {
+    display: none;
+
+    @include large-tablet-and-above {
+      display: block;
+      margin-left: 0.4rem;
+    }
+  }
+
+  &__toggle {
+    margin-right: -0.5rem;
+
+    @include large-tablet-and-above {
+      display: none;
+    }
+  }
+
+  /* ---------- Profile dropdown ---------- */
+  &__profile {
+    position: relative;
+  }
+
+  &__profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.45rem 0.2rem 0.2rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    transition:
+      border-color 0.25s,
+      box-shadow 0.25s;
+
+    @include hover-capable {
+      &:hover {
+        border-color: var(--brand);
+        box-shadow: var(--shadow-sm);
+      }
+    }
+
+    &[aria-expanded='true'] .navbar__chevron {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand-700);
+  }
+
+  &__chevron {
+    color: var(--ink-mute);
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 5;
+    display: grid;
+    gap: 0.15rem;
+    min-width: 12.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    transform-origin: top right;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      text-align: left;
+
+      svg {
+        color: var(--ink-mute);
+      }
+
+      @include hover-capable {
+        &:hover {
+          background: var(--brand-soft);
+          color: var(--brand-700);
+
+          svg {
+            color: currentColor;
+          }
+        }
+      }
+    }
+  }
+
+  /* ---------- Mobile / tablet overlay ---------- */
+  &__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(var(--header-h) + 1rem) var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    // Fully opaque so page content never shows through.
+    background:
+      radial-gradient(60% 40% at 92% 6%, rgb(255 178 31 / 0.22), transparent 70%),
+      radial-gradient(60% 40% at 4% 96%, rgb(229 68 30 / 0.16), transparent 70%),
+      var(--bg);
+
+    @include large-tablet-and-above {
+      display: none;
+    }
+  }
+
+  &__menu-links {
+    a {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      padding-block: 0.65rem;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 1.3rem + 3vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink-soft);
+
+      &[aria-current='true'] {
+        color: var(--brand-700);
+      }
+    }
+
+    li:last-child a {
+      border-bottom: 0;
+    }
+
+    // Short landscape phones: tighten so every link stays reachable.
+    @include short-viewport {
+      a {
+        padding-block: 0.3rem;
+        font-size: 1.5rem;
+      }
+    }
+  }
+
+  &__menu-index {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--brand);
+  }
+
+  &__menu-foot {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  &__menu-account {
+    display: grid;
+    gap: 0.75rem;
+
+    @include media-custom-min(30rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__menu-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

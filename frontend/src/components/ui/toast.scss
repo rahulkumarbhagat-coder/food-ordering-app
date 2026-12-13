@@ -1,0 +1,89 @@
+@use '../../styles/media-queries' as *;
+
+// Phones: a banner under the sticky header (the bottom is reserved for the cart bar).
+// Tablet and up: stacked cards in the bottom-right corner.
+.toasts {
+  position: fixed;
+  top: calc(var(--header-h) + 0.5rem);
+  inset-inline: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+
+  @include small-tablet-and-above {
+    top: auto;
+    bottom: 0;
+    inset-inline: auto 0;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 26rem;
+  padding: 0.75rem 0.75rem 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.65rem;
+  }
+
+  &--success &__icon {
+    background: var(--leaf-soft);
+    color: var(--leaf-ink);
+  }
+
+  &--error &__icon {
+    background: var(--brand-soft);
+    color: var(--brand-700);
+  }
+
+  &--info &__icon {
+    background: var(--sun-soft);
+    color: #7a4b00;
+  }
+
+  &__text {
+    flex: 1;
+    min-width: 0;
+    padding-top: 0.3rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--ink-mute);
+
+    @include hover-capable {
+      &:hover {
+        background: var(--bg-tint);
+        color: var(--ink);
+      }
+    }
+  }
+}

@@ -1,0 +1,92 @@
+// Media-query mixins. Styles are written MOBILE-FIRST:
+// base rules target the smallest screens, and the `*-and-above` mixins layer
+// enhancements on top. This file only holds mixins, so importing it from every
+// component emits no CSS.
+@use 'breakpoints' as bp;
+
+@mixin media-custom-min($pixels) {
+  @media (min-width: $pixels) {
+    @content;
+  }
+}
+
+@mixin media-custom-max($pixels) {
+  @media (max-width: $pixels) {
+    @content;
+  }
+}
+
+// < 768px
+@mixin mobile-only {
+  @media (max-width: bp.$breakpoint-tablet-small - 1) {
+    @content;
+  }
+}
+
+// >= 380px (large phones)
+@mixin mobile-large-and-above {
+  @media (min-width: bp.$breakpoint-mobile) {
+    @content;
+  }
+}
+
+// >= 768px
+@mixin small-tablet-and-above {
+  @media (min-width: bp.$breakpoint-tablet-small) {
+    @content;
+  }
+}
+
+// >= 990px
+@mixin large-tablet-and-above {
+  @media (min-width: bp.$breakpoint-tablet-large) {
+    @content;
+  }
+}
+
+// < 990px
+@mixin up-to-large-tablet {
+  @media (max-width: bp.$breakpoint-tablet-large - 1) {
+    @content;
+  }
+}
+
+// >= 1280px
+@mixin desktop-and-above {
+  @media (min-width: bp.$breakpoint-desktop) {
+    @content;
+  }
+}
+
+// >= 1536px
+@mixin wide-and-above {
+  @media (min-width: bp.$breakpoint-wide) {
+    @content;
+  }
+}
+
+// Phones held sideways / very short windows.
+@mixin short-viewport {
+  @media (max-height: 560px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+// Real mouse users only (no sticky :hover on touch screens).
+@mixin hover-capable {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+@mixin motion-ok {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
